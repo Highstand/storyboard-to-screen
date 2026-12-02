@@ -1,13 +1,15 @@
 {
   "name": "figmatutor",
-  "owner": { "name": "피그마튜터" },
+  "owner": {
+    "name": "피그마튜터"
+  },
   "description": "디자이너 작업 흐름을 돕는 Claude Code 플러그인 모음",
   "plugins": [
     {
       "name": "storyboard-to-screen",
       "source": "./storyboard-to-screen",
-      "description": "화면설계서 PDF → screen-spec.md → 피그마 시안·구현 검수",
-      "version": "0.2.1"
+      "description": "화면설계서 PDF → screen-spec.md → 피그마 시안·HTML 프로토타입 → 시안·구현 검수",
+      "version": "0.3.0"
     }
   ]
 }
