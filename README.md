@@ -62,6 +62,10 @@ claude plugin marketplace add Highstand/storyboard-to-screen
 claude plugin install storyboard-to-screen@figmatutor
 ```
 
+Claude Code 안에서는 `/plugin marketplace add Highstand/storyboard-to-screen`, `/plugin install storyboard-to-screen@figmatutor` 두 줄로 해도 같아요.
+
+플러그인 파일을 직접 올려야 하는 곳에서는 GitHub의 **Code → Download ZIP**으로 받은 ZIP을 그대로 올리면 돼요. ZIP 안의 `storyboard-to-screen-main/` 폴더 바로 아래에 `.claude-plugin/plugin.json`이 있어요.
+
 ## 써 보기
 
 `example/` 폴더에 예시 화면설계서 PDF가 있어요. 작업 폴더에 `storyboard/` 폴더를 만들어 PDF를 넣고 실행해 보세요.
@@ -81,15 +85,16 @@ claude plugin install storyboard-to-screen@figmatutor
 
 ## 폴더 구조
 
+저장소 맨 위가 곧 플러그인이에요. 마켓플레이스(figmatutor)도 같은 자리를 가리켜요(`source: "./"`).
+
 ```
-.claude-plugin/marketplace.json   마켓플레이스(figmatutor)
-storyboard-to-screen/             플러그인
-  .claude-plugin/plugin.json
-  commands/storyboard-to-screen.md   지휘 명령어
-  skills/screen-spec/SKILL.md
-  skills/screen-design/SKILL.md
-  skills/design-check/SKILL.md
-example/                          예시 화면설계서 PDF
+.claude-plugin/marketplace.json      마켓플레이스(figmatutor)
+.claude-plugin/plugin.json           플러그인
+commands/storyboard-to-screen.md     지휘 명령어
+skills/screen-spec/SKILL.md
+skills/screen-design/SKILL.md
+skills/design-check/SKILL.md
+example/                             예시 화면설계서 PDF
 ```
 
 ## 라이선스

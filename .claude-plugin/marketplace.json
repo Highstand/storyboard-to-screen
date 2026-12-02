@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "storyboard-to-screen",
-      "source": "./storyboard-to-screen",
+      "source": "./",
       "description": "화면설계서 PDF → screen-spec.md → 피그마 시안·HTML 프로토타입 → 시안·구현 검수",
-      "version": "0.3.1"
+      "version": "0.3.2"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "storyboard-to-screen",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "기획자의 화면설계서(스토리보드) PDF로 정리(screen-spec) → 피그마 시안·HTML 프로토타입(screen-design) → 시안·구현 검수(design-check)를 진행한다. 지휘 명령어 /storyboard-to-screen이 세 단계를 순서대로 부르고 단계마다 확인을 받는다. Figma 연결(공식 Figma 플러그인 또는 Figma 커넥터)이 필요하다.",
   "author": {
     "name": "피그마튜터"
