@@ -4,7 +4,7 @@
 
 ## 전체 흐름
 
-`/storyboard-to-screen` 하나로 네 단계를 순서대로 진행해요. 단계 사이 결과는 `output/` 폴더의 파일로 넘기고, ◆ 지점에서는 객관식 질문 카드로 확인을 받은 뒤 다음 단계로 가요.
+스킬 3개(`screen-spec` → `screen-design` → `design-check`)를 `/storyboard-to-screen` 명령어로 이어서 실행해요. 단계 사이 결과는 `output/` 폴더의 파일로 넘기고, ◆ 지점에서는 객관식 질문 카드로 확인을 받은 뒤 다음 단계로 가요.
 
 ```
 화면설계서 PDF
@@ -28,12 +28,14 @@
 
 ## 들어 있는 것
 
-| 스킬 | 하는 일 |
+스킬 3개와, 그 셋을 이어서 실행하는 명령어 1개가 들어 있어요. Claude Code의 목록에서는 명령어도 스킬과 함께 `storyboard-to-screen:storyboard-to-screen`으로 보여요.
+
+| 구성 | 하는 일 |
 |---|---|
-| `storyboard-to-screen` | 지휘 스킬. 아래 세 스킬을 순서대로 부르고, 확인 지점마다 질문 카드로 묻고, 진행 파일을 관리해요. |
-| `screen-spec` | 화면설계서 PDF를 읽고 `output/<PDF 파일명>_screen-spec.md`를 만들어요. 화면 목록, 화면별 UI 요소·상태 4종(기본/빈/에러/로딩)·인터랙션·원문 문구, 원본 페이지 번호, 기획자 질문('디자인 전에 꼭 확인' 7건 이하 + '나중에 확인')을 정리해요. |
-| `screen-design` | screen-spec.md와 피그마 링크로 팀 디자인 시스템의 컴포넌트·변수만 써서 시안을 그려요. '꼭 확인' 답이 없는 부분은 메모로 남기고, 공통 팝업은 컴포넌트로 묶어 표로 알려줘요. 시안을 확인받은 뒤 디자인 시스템 변수 이름 그대로의 CSS 변수로 눌러볼 수 있는 모바일 HTML 프로토타입을 만들어요. |
-| `design-check` | screen-spec.md를 기준으로 피그마 시안과 구현 화면을 함께 검수해요. 구현 화면은 로컬 서버에서 직접 눌러보고, 찾은 것을 '고칠 것 · 맞출 것 · 정상(기획 미정)'으로 나눠 저장해요. |
+| `/storyboard-to-screen` 명령어 | 지휘. 아래 세 스킬을 순서대로 부르고, 확인 지점마다 질문 카드로 묻고, 진행 파일을 관리해요. 시작할 때 Figma 연결도 확인해요. |
+| `screen-spec` 스킬 | 화면설계서 PDF를 읽고 `output/<PDF 파일명>_screen-spec.md`를 만들어요. 화면 목록, 화면별 UI 요소·상태 4종(기본/빈/에러/로딩)·인터랙션·원문 문구, 원본 페이지 번호, 기획자 질문('디자인 전에 꼭 확인' 7건 이하 + '나중에 확인')을 정리해요. |
+| `screen-design` 스킬 | screen-spec.md와 피그마 링크로 팀 디자인 시스템의 컴포넌트·변수만 써서 시안을 그려요. '꼭 확인' 답이 없는 부분은 메모로 남기고, 공통 팝업은 컴포넌트로 묶어 표로 알려줘요. 시안을 확인받은 뒤 디자인 시스템 변수 이름 그대로의 CSS 변수로 눌러볼 수 있는 모바일 HTML 프로토타입을 만들어요. |
+| `design-check` 스킬 | screen-spec.md를 기준으로 피그마 시안과 구현 화면을 함께 검수해요. 구현 화면은 로컬 서버에서 직접 눌러보고, 찾은 것을 '고칠 것 · 맞출 것 · 정상(기획 미정)'으로 나눠 저장해요. |
 
 ## 필요한 것
 
@@ -64,8 +66,8 @@ claude plugin install storyboard-to-screen@figmatutor
 
 `example/` 폴더에 예시 화면설계서 PDF가 있어요. 작업 폴더에 `storyboard/` 폴더를 만들어 PDF를 넣고 실행해 보세요.
 
-- 처음부터 끝까지: `/storyboard-to-screen` (전체 이름 `/storyboard-to-screen:storyboard-to-screen`)
-- 한 단계만:
+- 처음부터 끝까지: `/storyboard-to-screen` 명령어 (전체 이름 `/storyboard-to-screen:storyboard-to-screen`)
+- 한 단계만 (스킬):
   - "storyboard 폴더의 화면설계서 정리해줘" → `screen-spec`
   - "screen-spec으로 피그마에 시안 그려줘" / "프로토타입 만들어줘" → `screen-design`
   - "피그마 시안이랑 구현 화면 검토해줘" → `design-check`
@@ -83,7 +85,7 @@ claude plugin install storyboard-to-screen@figmatutor
 .claude-plugin/marketplace.json   마켓플레이스(figmatutor)
 storyboard-to-screen/             플러그인
   .claude-plugin/plugin.json
-  skills/storyboard-to-screen/SKILL.md   지휘
+  commands/storyboard-to-screen.md   지휘 명령어
   skills/screen-spec/SKILL.md
   skills/screen-design/SKILL.md
   skills/design-check/SKILL.md
